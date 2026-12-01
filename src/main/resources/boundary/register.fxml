@@ -1,0 +1,239 @@
+
+
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="780.0" prefHeight="700.0"
+            style="-fx-background-color: linear-gradient(to bottom, #f4f8fc, #cfe3f3);"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="boundary.RegisterView">
+
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              style="-fx-background-color: #14407d;">
+            <padding>
+                <Insets top="14" right="20" bottom="14" left="20"/>
+            </padding>
+            <Label text="Seabank"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back to Login"
+                    onAction="#onBackClicked"
+                    style="-fx-background-color: #2a62b5; -fx-text-fill: white; -fx-background-radius: 5;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    style="-fx-background-color: transparent; -fx-background: transparent;">
+
+            <content>
+                <VBox alignment="TOP_CENTER" spacing="14">
+                    <padding>
+                        <Insets top="20" right="35" bottom="25" left="35"/>
+                    </padding>
+
+                    <Label text="Register Your Account"
+                           style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #14407d;"/>
+
+                    <Label text="Choose your customer type and account(s)."
+                           style="-fx-font-size: 15px;"/>
+
+                    <!-- CUSTOMER CATEGORY -->
+                    <VBox spacing="8" maxWidth="600">
+                        <Label text="1. Customer Category"
+                               style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #14407d;"/>
+
+                        <HBox spacing="35" alignment="CENTER_LEFT">
+                            <RadioButton fx:id="individualRadio"
+                                         text="Individual Customer"
+                                         selected="true"
+                                         onAction="#onCustomerTypeChanged"/>
+
+                            <RadioButton fx:id="companyRadio"
+                                         text="Company Customer"
+                                         onAction="#onCustomerTypeChanged"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- INDIVIDUAL DETAILS -->
+                    <VBox fx:id="individualFields" spacing="10"
+                          maxWidth="600">
+                        <Label text="Individual Details"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #14407d;"/>
+
+                        <GridPane hgap="15" vgap="10">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+
+                            <TextField fx:id="fullNameField"
+                                       promptText="Full Name"
+                                       prefHeight="40"
+                                       GridPane.columnIndex="0"
+                                       GridPane.rowIndex="0"/>
+
+                            <TextField fx:id="nationalIdField"
+                                       promptText="National ID Number"
+                                       prefHeight="40"
+                                       GridPane.columnIndex="1"
+                                       GridPane.rowIndex="0"/>
+
+                            <TextField fx:id="phoneField"
+                                       promptText="Phone Number"
+                                       prefHeight="40"
+                                       GridPane.columnIndex="0"
+                                       GridPane.rowIndex="1"/>
+
+                            <TextField fx:id="emailField"
+                                       promptText="Email Address"
+                                       prefHeight="40"
+                                       GridPane.columnIndex="1"
+                                       GridPane.rowIndex="1"/>
+                        </GridPane>
+                    </VBox>
+
+                    <!-- COMPANY DETAILS -->
+                    <VBox fx:id="companyFields"
+                          spacing="10"
+                          maxWidth="600"
+                          visible="false"
+                          managed="false">
+
+                        <Label text="Company Details"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #14407d;"/>
+
+                        <GridPane hgap="15" vgap="10">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+
+                            <TextField fx:id="companyNameField"
+                                       promptText="Company Name"
+                                       prefHeight="40"
+                                       GridPane.columnIndex="0"
+                                       GridPane.rowIndex="0"/>
+
+                            <TextField fx:id="companyRegistrationField"
+                                       promptText="Company Registration Number"
+                                       prefHeight="40"
+                                       GridPane.columnIndex="1"
+                                       GridPane.rowIndex="0"/>
+
+                            <TextField fx:id="companyPhoneField"
+                                       promptText="Company Phone Number"
+                                       prefHeight="40"
+                                       GridPane.columnIndex="0"
+                                       GridPane.rowIndex="1"/>
+
+                            <TextField fx:id="companyEmailField"
+                                       promptText="Company Email Address"
+                                       prefHeight="40"
+                                       GridPane.columnIndex="1"
+                                       GridPane.rowIndex="1"/>
+
+                            <TextField fx:id="companyAddressField"
+                                       promptText="Company Address"
+                                       prefHeight="40"
+                                       GridPane.columnIndex="0"
+                                       GridPane.columnSpan="2"
+                                       GridPane.rowIndex="2"/>
+                        </GridPane>
+                    </VBox>
+
+                    <!-- ACCOUNT SELECTION -->
+                    <VBox spacing="10" maxWidth="600">
+                        <Label text="2. Select Account(s) to Open"
+                               style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #14407d;"/>
+
+                        <Label text="You can select more than one account."
+                               style="-fx-font-size: 12px; -fx-text-fill: #555555;"/>
+
+                        <HBox spacing="25" alignment="CENTER_LEFT">
+                            <CheckBox fx:id="savingsAccountCheck"
+                                      text="Savings Account"/>
+
+                            <CheckBox fx:id="investmentAccountCheck"
+                                      text="Investment Account"/>
+
+                            <CheckBox fx:id="chequeAccountCheck"
+                                      text="Cheque Account"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- SECURITY -->
+                    <VBox spacing="10" maxWidth="600">
+                        <Label text="3. Security Details"
+                               style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #14407d;"/>
+
+                        <GridPane hgap="15">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+
+                            <PasswordField fx:id="passwordField"
+                                           promptText="Password"
+                                           prefHeight="40"
+                                           GridPane.columnIndex="0"/>
+
+                            <PasswordField fx:id="confirmPasswordField"
+                                           promptText="Confirm Password"
+                                           prefHeight="40"
+                                           GridPane.columnIndex="1"/>
+                        </GridPane>
+                    </VBox>
+
+                    <!-- PROOF OF EMPLOYMENT -->
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="15"
+                          maxWidth="600"
+                          style="-fx-background-color: #e3eefb; -fx-border-color: #9ec1ee; -fx-border-radius: 8; -fx-background-radius: 8;">
+                        <padding>
+                            <Insets top="10" right="15" bottom="10" left="15"/>
+                        </padding>
+
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Proof of Employment"
+                                   style="-fx-font-weight: bold; -fx-text-fill: #14407d;"/>
+                            <Label text="Employment Letter or Payslip"
+                                   style="-fx-font-size: 11px;"/>
+                        </VBox>
+
+                        <VBox alignment="CENTER" spacing="3">
+                            <Button fx:id="chooseFileButton"
+                                    text="Choose File..."
+                                    onAction="#onChooseFileClicked"
+                                    style="-fx-background-color: #0b5cc7; -fx-text-fill: white; -fx-background-radius: 6;"/>
+
+                            <Label fx:id="fileLabel"
+                                   text="No file selected"
+                                   style="-fx-font-size: 11px;"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label fx:id="messageLabel"
+                           maxWidth="600"
+                           wrapText="true"
+                           alignment="CENTER"
+                           style="-fx-text-fill: #c0392b;"/>
+
+                    <Button fx:id="registerButton"
+                            text="Register Account(s)"
+                            defaultButton="true"
+                            onAction="#onRegisterClicked"
+                            prefWidth="280"
+                            prefHeight="45"
+                            style="-fx-background-color: #14407d; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

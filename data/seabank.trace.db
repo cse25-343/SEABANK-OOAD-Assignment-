@@ -1,0 +1,6 @@
+2026-12-01 22:50:13.661027+02:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "SELECT * FROM [*]TABLE CUSTOMER"; expected "identifier"; SQL statement:
+SELECT * FROM TABLE CUSTOMER [42001-232]
+2026-12-01 22:50:14.951108+02:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "SELECT * FROM [*]TABLE CUSTOMER"; expected "identifier"; SQL statement:
+SELECT * FROM TABLE CUSTOMER [42001-232]
